@@ -1,0 +1,133 @@
+/* style.css */
+/* (mantive quase tudo igual da versão anterior e só adicionei/alterei o necessário) */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', system-ui, sans-serif;
+    background-color: #0f0f0f;
+    color: #fff;
+    line-height: 1.6;
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+/* HEADER, HERO, MODAL, LEITOR e FOOTER iguais à versão anterior (copie e cole do código anterior se quiser) */
+header { background: rgba(15, 15, 15, 0.95); backdrop-filter: blur(10px); position: fixed; top: 0; left: 0; right: 0; z-index: 1000; border-bottom: 1px solid #222; }
+header .container { display: flex; align-items: center; justify-content: space-between; height: 70px; }
+.logo h1 { color: #00ccff; font-size: 28px; font-weight: 900; }
+nav a { color: #ccc; margin: 0 20px; text-decoration: none; transition: color 0.3s; }
+nav a:hover { color: #00ccff; }
+.search-bar { display: flex; align-items: center; background: #222; padding: 8px 15px; border-radius: 30px; width: 320px; }
+.search-bar i { color: #666; margin-right: 8px; }
+.search-bar input { background: none; border: none; outline: none; color: white; width: 100%; font-size: 16px; }
+
+.hero { height: 100vh; background: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.8)), url('https://img.freepik.com/fotos-gratis/ilustracao-de-personagem-de-anime-na-chuva_23-2151394706.jpg?semt=ais_rp_progressive&w=740&q=80') center/cover no-repeat; display: flex; align-items: center; text-align: center; margin-top: 70px; }
+.hero-content h2 { font-size: 4.5rem; margin-bottom: 10px; text-shadow: 0 0 20px rgba(0, 204, 255, 0.8); }
+.hero-content p { font-size: 1.5rem; margin-bottom: 30px; color: #ccc; }
+.btn-primary { background: #00ccff; color: white; padding: 15px 40px; font-size: 1.2rem; border: none; border-radius: 50px; cursor: pointer; transition: all 0.3s; }
+.btn-primary:hover { transform: scale(1.05); background: #00eeff; }
+
+/* === NOVIDADE: FILTROS DE CATEGORIA === */
+.genre-filters {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+    justify-content: center;
+    margin-bottom: 40px;
+}
+
+.genre-btn {
+    padding: 12px 26px;
+    background: #1f1f1f;
+    color: #ccc;
+    border: none;
+    border-radius: 50px;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: all 0.3s;
+    white-space: nowrap;
+}
+
+.genre-btn:hover {
+    background: #333;
+    transform: translateY(-2px);
+}
+
+.genre-btn.active {
+    background: #00ccff;
+    color: #000;
+    font-weight: bold;
+}
+
+/* BIBLIOTECA */
+.library { padding: 80px 0; background: #0a0a0a; }
+.section-title { font-size: 2.5rem; margin-bottom: 20px; text-align: center; color: #00ccff; }
+
+.manga-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 30px;
+}
+
+.manga-card {
+    background: #1a1a1a;
+    border-radius: 12px;
+    overflow: hidden;
+    transition: all 0.4s;
+    cursor: pointer;
+}
+
+.manga-card:hover {
+    transform: translateY(-15px);
+    box-shadow: 0 20px 30px rgba(0, 204, 255, 0.3);
+}
+
+.manga-card img {
+    width: 100%;
+    height: 320px;
+    object-fit: cover;
+}
+
+.manga-info {
+    padding: 15px;
+}
+
+.manga-info h3 { font-size: 1.1rem; margin-bottom: 5px; }
+.manga-info p { color: #888; font-size: 0.9rem; }
+
+/* MODAL, LEITOR, FOOTER e responsivo iguais à versão anterior */
+.modal { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0, 0, 0, 0.9); display: none; align-items: center; justify-content: center; z-index: 2000; }
+.modal-content { background: #111; width: 90%; max-width: 900px; max-height: 90vh; overflow-y: auto; border-radius: 16px; position: relative; }
+.modal-close { position: absolute; top: 20px; right: 25px; font-size: 2rem; background: none; border: none; color: #00ccff; cursor: pointer; z-index: 10; }
+.modal-body { padding: 40px; }
+.modal-body img { width: 100%; max-height: 400px; object-fit: cover; border-radius: 12px; margin-bottom: 25px; }
+.genres { display: flex; gap: 10px; flex-wrap: wrap; margin: 20px 0; }
+.genre-tag { background: #222; padding: 6px 14px; border-radius: 20px; font-size: 0.85rem; }
+.chapters-list h3 { margin-bottom: 15px; color: #00ccff; }
+.chapter-item { background: #1f1f1f; padding: 15px; margin-bottom: 10px; border-radius: 8px; display: flex; justify-content: space-between; align-items: center; transition: 0.3s; }
+.chapter-item:hover { background: #00ccff; color: #000; }
+
+.reader { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: #000; display: none; flex-direction: column; z-index: 3000; }
+.reader-header { background: rgba(0, 0, 0, 0.8); padding: 15px 30px; display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #333; }
+.reader-close { font-size: 2rem; background: none; border: none; color: #00ccff; cursor: pointer; }
+.reader-page-container { flex: 1; display: flex; align-items: center; justify-content: center; overflow: auto; padding: 20px; background: #111; }
+#readerPage { max-height: 95vh; max-width: 100%; box-shadow: 0 0 30px rgba(0,0,0,0.8); border-radius: 4px; }
+.reader-footer { background: rgba(0, 0, 0, 0.9); padding: 20px; display: flex; justify-content: center; align-items: center; gap: 30px; border-top: 1px solid #333; }
+.nav-btn { background: #222; color: white; border: none; padding: 12px 30px; border-radius: 50px; font-size: 1.1rem; cursor: pointer; transition: 0.3s; }
+.nav-btn:hover { background: #00ccff; color: #000; }
+.page-counter { font-size: 1.3rem; font-weight: bold; }
+
+@media (max-width: 768px) {
+    .hero-content h2 { font-size: 3rem; }
+    .manga-grid { grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); }
+    .genre-filters { justify-content: flex-start; overflow-x: auto; padding-bottom: 10px; }
+}
